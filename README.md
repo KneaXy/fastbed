@@ -1,3 +1,5 @@
+<img src="logo.png" alt="FastBed logo" width="128">
+
 # FastBed
 
 **Your bed is already checked. Why search for a random spawn as well?**
