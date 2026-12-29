@@ -32,6 +32,9 @@ To check your value, use `/gamerule spawnRadius`.
 - No settings
 
 ## Installation
+
+This branch is for Minecraft 1.16.5. For 1.18.2, 1.19.2, 1.20.1 and 1.21.1, see the [`1.18-1.21` branch](https://github.com/KneaXy/fastbed/tree/1.18-1.21).
+
 Minecraft **1.16.5** with Forge **36.2.42**.
 - **Single player:** install it in your game.
 - **Server:** install it on the server only. Players do not need it.
