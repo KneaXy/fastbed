@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "kneaxyfastbed",
+  "version": "${version}",
+  "name": "FastBed",
+  "description": "Skips the useless random spawn search when a player respawns.",
+  "authors": ["KneaXy"],
+  "license": "LicenseRef-KneaXy-Mod-License-1.0",
+  "environment": "*",
+  "mixins": ["kneaxyfastbed.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.14.11",
+    "minecraft": "${minecraft}",
+    "java": ">=${java}"
+  }
+}
