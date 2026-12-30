@@ -18,14 +18,16 @@ public abstract class PlayerListMixin {
      * If another mod changes this method too much, nothing is remembered and the game keeps its usual behaviour.
      */
     @ModifyVariable(method = "respawn", at = @At("STORE"))
-    private DimensionTransition fastbed$remember(DimensionTransition decided) {
-        FastBed.remember(decided.pos());
+    private DimensionTransition fastbed$remember(
+            DimensionTransition decided, ServerPlayer old, boolean keepEverything, Entity.RemovalReason reason) {
+        FastBed.remember(old.getUUID(), decided.pos());
         return decided;
     }
 
-    @Inject(method = "respawn", at = @At("RETURN"))
+    /** Also at the start: another mod may have stopped the previous respawn halfway. */
+    @Inject(method = "respawn", at = {@At("HEAD"), @At("RETURN")})
     private void fastbed$forget(ServerPlayer old, boolean keepEverything, Entity.RemovalReason reason,
             CallbackInfoReturnable<ServerPlayer> info) {
-        FastBed.remember(null);
+        FastBed.forget();
     }
 }

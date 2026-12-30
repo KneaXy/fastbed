@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1
+
+- Forge: a server with FastBed no longer looks incompatible to players who do not have it.
+- If another mod stops a respawn halfway, the prepared position can no longer be given to another player.
+
 ## 1.1.0
 
 - Now available for Minecraft 1.18.2, 1.19.2, 1.20.1 and 1.21.1, on Forge or Fabric depending on the version.

@@ -15,7 +15,7 @@ public abstract class ServerPlayerMixin {
     /** The random spawn search, called when a player is created. */
     @Inject(method = "adjustSpawnLocation", at = @At("HEAD"), cancellable = true)
     private void fastbed$useDecidedPosition(ServerLevel level, BlockPos start, CallbackInfoReturnable<BlockPos> info) {
-        Vec3 position = FastBed.take();
+        Vec3 position = FastBed.take(((ServerPlayer) (Object) this).getUUID());
         // The game sets the final position and angle itself, right after the player is created.
         if (position != null) info.setReturnValue(BlockPos.containing(position));
     }

@@ -4,7 +4,7 @@ param([string]$Install = "$env:USERPROFILE\curseforge\minecraft\Install", [strin
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
 
-$version = '1.1.0'
+$version = '1.1.1'
 $games = @(
     @{ minecraft = '1.18.2'; id = '1.18.2-20220404.173914'; java = 17; code = 'before-1.21'; loaders = @('forge'); forge = '1.18.2-40.1.73'; pack = 8 }
     @{ minecraft = '1.19.2'; id = '1.19.2-20220805.130853'; java = 17; code = 'before-1.21'; loaders = @('forge', 'fabric'); forge = '1.19.2-43.5.0'; pack = 9 }
@@ -68,7 +68,8 @@ foreach ($game in $games | Where-Object { !$Only -or $_.minecraft -in $Only }) {
     Invoke-Tool javac ($options + @('-cp', ($classpath -join ';'), '-d', "$work\common") + (Get-Sources common\java) + (Get-Sources "$($game.code)\java"))
     Invoke-Tool jar @('cf', "$work\common.jar", '-C', "$work\common", '.')
     if ($game.forge) {
-        $forge = 'javafmllanguage', 'fmlcore' | ForEach-Object { "$libraries\net\minecraftforge\$_\$($game.forge)\$_-$($game.forge).jar" }
+        $forge = @('javafmllanguage', 'fmlcore' | ForEach-Object { "$libraries\net\minecraftforge\$_\$($game.forge)\$_-$($game.forge).jar" })
+        $forge += "$libraries\net\minecraftforge\forge\$($game.forge)\forge-$($game.forge)-universal.jar"
         Invoke-Tool javac ($options + @('-cp', ($forge -join ';'), '-d', "$work\forge") + (Get-Sources forge\java))
     }
 

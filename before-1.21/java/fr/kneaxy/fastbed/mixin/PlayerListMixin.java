@@ -18,13 +18,13 @@ public abstract class PlayerListMixin {
      * If another mod changes this method too much, nothing is remembered and the game keeps its usual behaviour.
      */
     @ModifyVariable(method = "respawn", at = @At("STORE"))
-    private Optional<Vec3> fastbed$remember(Optional<Vec3> validated) {
-        FastBed.remember(validated.orElse(null));
+    private Optional<Vec3> fastbed$remember(Optional<Vec3> validated, ServerPlayer old, boolean keepEverything) {
+        FastBed.remember(old.getUUID(), validated.orElse(null));
         return validated;
     }
 
     @Inject(method = "respawn", at = @At("RETURN"))
     private void fastbed$forget(ServerPlayer old, boolean keepEverything, CallbackInfoReturnable<ServerPlayer> info) {
-        FastBed.remember(null);
+        FastBed.forget();
     }
 }
